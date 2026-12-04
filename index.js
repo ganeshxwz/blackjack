@@ -4,13 +4,43 @@ let sumEl = document.getElementById("sum-el")
 
 let firstcard = random()
 let secondcard = random()
+let sum = 0
+let cards = []
+let isalive = false
 
 function startgame(){
-
+    if (sum===0){
+        sum = firstcard + secondcard
+        cards.push(firstcard,secondcard)
+        isalive = true
+        render()
+    }
 }
 
 function newcard(){
-    
+    if (isalive = true){
+        let ncard = random()
+        sum += ncard
+        cards.push(ncard)
+        render()
+    }
+}
+
+function render(){
+    if (sum < 21){
+        paraEl.textContent = "do you want another card?"
+    }else if (sum === 21){
+        paraEl.textContent = "YOU HIT THE JACKPOT 🎇"
+    }else if (sum > 21){
+        paraEl.textContent = "oops, you're out of the game."
+    }
+
+    cardsEl.textContent = "cards: "
+    for (let i = 0; i<cards.length; i++){
+        cardsEl.textContent += cards[i] + " +"
+    }
+
+    sumEl.textContent = "sum: " + sum
 }
 
 function random(){
