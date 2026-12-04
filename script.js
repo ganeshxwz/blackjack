@@ -5,18 +5,18 @@ let sumEl = document.getElementById("sum-el")
 let count = 0 ;
 let firstcard = random()
 let secondcard = random()
-let sum = firstcard + secondcard;
+let sum = 0;
 let cards = []
 let isalive = false
 let hasjackpot = false
 
 function startgame(){
-    
+    if (sum ===0){
    isalive = true
    cards.push(firstcard,secondcard)
-
+    sum = firstcard + secondcard
     render()
-    
+    }
 }
 
 function newcard(){
@@ -34,14 +34,18 @@ function render(){
         
     }else if (sum === 21){
         hasjackpot = true
-        paraEl.textContent += "you hit the jackpot"
+        isalive = false
+        paraEl.textContent = "you hit the jackpot 🥳"
         
     }else if (sum > 21){
-        paraEl.textContent += "you're out of the game"
+        paraEl.textContent = "you're out of the game"
+        isalive = false
     }
     
+    cardsEl.textContent = "cards: "
     for (let i = 0; i<cards.length; i++){
-        cardsEl.textContent += cards[i] + " + "
+        cardsEl.textContent +=   cards[i] + " + "
+        
     }
     
     // cardsEl.textContent =  "cards: " + cards + " + " 

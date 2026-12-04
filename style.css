@@ -8,6 +8,7 @@ body{
     color: white;
     text-align: center;
     font-size: 1.3em;
+    font-family:   Geneva, Verdana, sans-serif;
 }
 
 h1{
@@ -16,8 +17,8 @@ h1{
 }
 
 button{
-    color: whitesmoke;
-    background-color: rgb(248, 165, 10);
+    color: rgb(255, 255, 255);
+    background-color: rgb(252, 143, 0);
     padding: 10px 20px;
     font-size: larger;
     border: 2px solid whitesmoke;
@@ -29,4 +30,9 @@ button:hover{
     color: rgb(248, 165, 10);
     border: 2px solid rgb(248, 165, 10);
     
+}
+
+
+.info{
+    color: gray;
 }
