@@ -7,6 +7,7 @@ let secondcard = random()
 let sum = 0
 let cards = []
 let isalive = false
+let hasjackpot = false
 
 function startgame(){
     if (sum===0){
@@ -18,7 +19,7 @@ function startgame(){
 }
 
 function newcard(){
-    if (isalive = true){
+    if (isalive === true&&hasjackpot === false){
         let ncard = random()
         sum += ncard
         cards.push(ncard)
@@ -31,8 +32,11 @@ function render(){
         paraEl.textContent = "do you want another card?"
     }else if (sum === 21){
         paraEl.textContent = "YOU HIT THE JACKPOT 🎇"
+        hasjackpot = true
+
     }else if (sum > 21){
         paraEl.textContent = "oops, you're out of the game."
+        isalive = false
     }
 
     cardsEl.textContent = "cards: "
