@@ -48,8 +48,7 @@ function render(){
         
     }
     
-    // cardsEl.textContent =  "cards: " + cards + " + " 
-        sumEl.textContent = "sum: " + sum
+       sumEl.textContent = "sum: " + sum
   
     
 }
